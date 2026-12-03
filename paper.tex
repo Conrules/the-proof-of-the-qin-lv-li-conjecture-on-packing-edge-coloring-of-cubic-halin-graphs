@@ -1,0 +1,313 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz,listings,float}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={The Proof of the Qin--Lv--Li Conjecture on Packing Edge Coloring of Cubic Halin Graphs},
+  pdfauthor={Chengshuo Qiao, Zhijun Lu, Qirui Ying}
+}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+\setcounter{tocdepth}{2}
+
+\title{The Proof of the Qin--Lv--Li Conjecture on Packing Edge\\
+Coloring of Cubic Halin Graphs}
+\author{Chengshuo Qiao\textsuperscript{a,1}, Zhijun Lu\textsuperscript{a,1},
+Qirui Ying\textsuperscript{a,1}\\[0.45em]
+{\small\textsuperscript{a}School of Mathematics and Statistics, Shandong University, Weihai, 264209, Shandong, China}}
+\date{}
+
+\begin{document}
+\maketitle
+\begingroup
+\renewcommand{\thefootnote}{\arabic{footnote}}
+\footnotetext[1]{Chengshuo Qiao, Zhijun Lu and Qirui Ying contributed equally to this work.}
+\endgroup
+
+\begin{abstract}
+In 2026, Qin, Lv and Li conjectured that the edges of every cubic Halin graph except the
+triangular prism can be partitioned into one matching and five induced matchings. In this paper,
+we prove this conjecture. Two consecutive leaves of the underlying tree and their common parent
+form a triangle. Cutting the three edges from this triangle to the rest of the graph leaves a
+branch. At the branch end of each cut edge we record its color and the colors of the other two
+incident edges. These records determine when two colored branches can be joined and when a
+branch can be joined to the triangle. A finite calculation on twenty ordered trees and induction
+on the underlying tree show that the triangular prism is the only graph for which the last step
+fails.
+
+\smallskip
+\noindent\textit{Keywords:} Packing edge coloring, Halin graph, cubic graph, induced matching
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Introduction}
+\subsection{Preliminaries}
+All graphs are finite and simple. A matching is a set of pairwise disjoint edges. It is an
+induced matching if the subgraph induced by its endpoints contains exactly the edges of the
+matching. A \((1,2^5)\)-packing edge coloring assigns to every edge a color in \(\{0,1,2,3,4,5\}\) so
+that the edges of color \(0\) form a matching and the edges of each positive color form an induced
+matching. A Halin graph is obtained from a plane tree with at least one internal vertex and
+no vertex of degree two by adding a cycle through all its leaves in their cyclic order. In a cubic
+Halin graph, each internal tree vertex has degree three.
+
+\subsection{Background and Main Result}
+In 2026, Qin, Lv and Li~\cite{qll} proved that every cubic Halin graph admits a packing edge
+coloring with one matching and six induced matchings. Could one omit an induced matching?
+The triangular prism, formed from two disjoint triangles by joining corresponding vertices,
+requires all six. Qin, Lv and Li checked that every other cubic Halin graph on at most thirty
+vertices admits a \((1,2^5)\)-packing edge coloring. They conjectured that the bound on the number
+of vertices could be removed. In this paper, we prove their conjecture.
+
+\begin{theorem}\label{thm:main}
+The triangular prism is the only cubic Halin graph that has no \((1,2^5)\)-packing edge coloring.
+\end{theorem}
+
+\section{The Method of the Proof}
+We first explain why it is possible to treat cubic Halin graphs with arbitrarily many vertices
+by joining smaller trees. Root the underlying tree at a leaf. An internal vertex farthest from
+that leaf has two leaf children, and these children are consecutive on the outer cycle. The three
+vertices form a triangle with precisely three edges to the rest of the graph. Cutting these edges
+leaves a triangle on one side and an ordered branch on the other.
+
+Suppose we have colored two pieces separately and want to join them by an edge \(uv\). If an
+edge incident with \(u\) and an edge incident with \(v\) have the same positive color, then \(uv\) can
+violate the induced-matching condition. We therefore record, at each cut, the color of the cut
+edge and the colors of the other two edges incident with its endpoint in the piece. Section~\ref{sec:branch}
+proves that these records are sufficient to join two branches. Section~\ref{sec:closing} applies the same test
+to the three edges joining a branch to the triangle.
+
+For the proof we need only one branch coloring that passes the triangle test. We give twenty
+explicit trees and compute the sets of records they realize. Whenever we join two such trees,
+the resulting branch realizes every record of at least one of the twenty trees. We require that
+the resulting branch and this tree both have one leaf, both have two leaves, or both have at
+least three leaves. By induction, every branch realizes one of these sets. Only the tree with two
+leaves fails the triangle test. Closing that branch gives precisely the triangular prism.
+
+Figure~\ref{fig:prism} shows the three edges of the cut in the exceptional graph.
+
+\section{Colorings of an Open Branch}\label{sec:branch}
+We express the packing condition using only the colors at the two ends of each edge. Let
+\(\phi\) assign colors \(0,1,\ldots,5\) to the edges, set \(I=\{1,2,3,4,5\}\), and let \(M(v)\) be the set of colors
+on the edges incident with \(v\). Require the incident colors to be distinct at every vertex. Under
+this requirement, \(\phi\) is a \((1,2^5)\)-packing edge coloring if and only if
+\begin{equation}\label{eq:edge}
+M(u)\cap M(v)\cap I=\{c\}\cap I
+\qquad\text{for every edge \(uv\) with \(\phi(uv)=c\).}
+\end{equation}
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[
+    vertex/.style={circle,draw,inner sep=0pt,minimum size=6.6mm},
+    x=1cm,y=1cm
+]
+\node[vertex] (u) at (0,3.16) {\(u\)};
+\node[vertex] (x) at (-2.8,0) {\(x\)};
+\node[vertex] (y) at (2.8,0) {\(y\)};
+\node[vertex] (r) at (0,2.09) {\(r\)};
+\node[vertex] (a) at (-1.1,0.73) {\(a\)};
+\node[vertex] (b) at (1.1,0.73) {\(b\)};
+\draw (u)--(x)--(y)--(u) (r)--(a)--(b)--(r);
+\draw[dashed, semithick] (u)--(r) (x)--(a) (y)--(b);
+\end{tikzpicture}
+\caption{The triangular prism. Removing the three dashed edges separates the closing triangle \(rab\) from the
+branch with root \(u\), leaves \(x,y\), and leaf-path edge \(xy\).}
+\label{fig:prism}
+\end{figure}
+
+Indeed, a positive color different from \(c\) in this intersection occurs on two edges incident respectively
+with \(u\) and \(v\). If they meet, they already violate distinctness at their common endpoint.
+Otherwise \(uv\) joins their endpoints. Conversely, each failure of the induced-matching condition
+for two disjoint edges is witnessed by some such edge \(uv\).
+
+A \emph{half-edge} has just one endpoint. Cutting a full edge produces one half-edge at each of its
+endpoints. Let \(A\) be an ordered full binary tree, that is, a rooted tree in which each nonleaf
+vertex has a left child and a right child. The \emph{branch} of \(A\) is obtained by joining successive leaves
+in left-to-right order by a path. Attach three half-edges, in order, to the root, the first leaf and
+the last leaf. When \(A\) is a single vertex, the three half-edges all have the same endpoint. A
+coloring of a branch assigns colors to its full edges and half-edges, with three distinct incident
+colors at each vertex. It must satisfy \eqref{eq:edge} on every full edge, including half-edge colors when
+computing its incident color sets.
+
+Label each half-edge at \(v\) by \((c,M(v))\), where \(c\) is its color. Thus \(c\in M(v)\) and \(|M(v)|=3\).
+Two half-edges with labels \((c,M)\) and \((d,N)\) can be joined if and only if
+\begin{equation}\label{eq:join}
+c=d,\qquad M\cap N\cap I=\{c\}\cap I.
+\end{equation}
+When they are joined the incidence sets stay the same, and \eqref{eq:join} is exactly the new full-edge
+condition. Read the three labels of a branch in the order root, first leaf, last leaf. We identify
+two triples when one permutation of \(\{1,2,3,4,5\}\), applied to all three labels and fixing \(0\), takes
+one triple to the other. We call the set of equivalence classes realized by colorings of the branch
+its \emph{spectrum}, denoted by \(S(A)\). Before identifying triples there are \(6\binom52=60\) possible labels at
+a single end, since one chooses \(c\) and two further colors distinct from \(c\).
+
+Let \(X,Y\) be sets of orbits of triples of labels for a left and a right child. Define \(X\star Y\) by
+the following rules.
+\begin{enumerate}
+\item Choose a representative of a class in \(X\) and a representative of a class in \(Y\). The two
+representatives can be chosen independently. Join the last-leaf half-edge of the left child
+to the first-leaf half-edge of the right child if their labels satisfy \eqref{eq:join}. Discard the pair if
+this test fails.
+\item Write \(a,b\) for the colors at the child roots. Add a parent vertex and choose the color \(c\) of
+its root half-edge. Require \(a,b,c\) to be distinct. With \(M=\{a,b,c\}\), test \eqref{eq:join} between
+the left root label and \((a,M)\), and between the right root label and \((b,M)\).
+\item For each successful choice include the orbit of the triple formed by \((c,M)\), the first-leaf
+label retained from the left child and the last-leaf label retained from the right child.
+\end{enumerate}
+
+\begin{lemma}\label{lem:spectrum}
+If \(A\) has ordered children \(A_L,A_R\), then \(S(A)=S(A_L)\star S(A_R)\). Moreover, \(X\subseteq X'\)
+and \(Y\subseteq Y'\) imply \(X\star Y\subseteq X'\star Y'\).
+\end{lemma}
+\begin{proof}
+To show \(S(A_L)\star S(A_R)\subseteq S(A)\), take a triple produced by the three steps. Choose
+colorings of the two child branches that realize the representatives used there. Applying the
+required permutation separately to each child is possible since the branches are disjoint before
+the joins. The three joins introduce one leaf-path edge and two tree edges. The recorded tests
+impose \eqref{eq:edge} on these edges, preserve each old incidence set and assign distinct colors at the new
+parent. Conversely, delete the parent and cut the leaf-path edge between the child branches in
+a coloring of \(A\). Replace each cut incidence at a child vertex by a half-edge of the same color.
+Each resulting branch satisfies the original local conditions, and the parent color and boundary
+labels pass all three joins. This proves equality. Enlarging either input set preserves all choices
+already allowed by the rules, giving the inclusion.
+\end{proof}
+
+\section{Closing a Branch with a Triangle}\label{sec:closing}
+Root the underlying plane tree of a cubic Halin graph at a leaf. Choose an internal vertex \(r\)
+farthest from that root. Its two children \(a,b\) are leaves and consecutive in the cyclic leaf order.
+Consequently \(ra,rb,ab\) form a triangle. Deleting \(r,a,b\) leaves an ordered full binary tree, rooted
+at the former parent of \(r\). Indeed, orient the remaining tree away from that parent. Every
+remaining internal vertex has two children, and the embedding orders them so that the leaves
+of a subtree form a consecutive interval. The leaf-cycle edges that remain form the leaf path of
+this branch. The one-vertex branch also arises, when the original tree is a star.
+
+Cut the three edges between the triangle and the branch and retain the resulting half-edges
+at both ends. Order the three on the triangle so that they correspond to the root, first leaf and
+last leaf of the branch. Let \(F\) consist of all classes of triples \((L_0,L_1,L_2)\) for which the open
+triangle has a coloring with boundary labels \(K_0,K_1,K_2\) such that \(L_i,K_i\) satisfy \eqref{eq:join} for every
+\(i\). A simultaneous permutation of the five positive colors on the triangle gives the same test for
+every representative of a class.
+
+To compute \(F\), assign colors to the three edges and three half-edges of the triangle. Keep
+the assignments with distinct incident colors at every vertex and satisfying \eqref{eq:edge} on each full
+edge. For every assignment retained, test \eqref{eq:join} at the three boundary positions. A coloring of
+the full graph restricts to compatible colorings of the branch and triangle. Conversely, joining
+two such colorings gives a coloring by \eqref{eq:join}. Thus the Halin graph has the required coloring
+exactly when \(S(A)\cap F\ne\varnothing\). This argument also covers the one-vertex branch, whose three
+incident half-edges have distinct colors at their common endpoint.
+
+\section{Twenty Trees Suffice}
+To pass from a single branch to all ordered trees, we keep track of the exceptional two-leaf
+tree at the same time as the available boundary triples. Write \(\ell(A)\) for the number of leaves and
+\(b(A)=\min\{3,\ell(A)\}\). Table~\ref{tab:trees} defines twenty trees recursively. A pair \((j,k)\) denotes a parent
+with ordered children \(A_j,A_k\). Set \(W_i=S(A_i)\) and \(b_i=b(A_i)\). The first two rows have classes
+\(1,2\), respectively, and all other rows have class \(3\).
+
+
+
+The finite verification in Appendix~\ref{app:verification} gives
+\begin{align}
+&\forall i,j\in\{0,\ldots,19\}\quad\exists k\in\{0,\ldots,19\}:
+\quad b_k=\min\{3,b_i+b_j\},\quad W_k\subseteq W_i\star W_j,\label{eq:composition}\\
+&W_i\cap F\ne\varnothing\qquad\text{for every \(i\ne1\).}\label{eq:closes}
+\end{align}
+These tests are performed on the orbits of boundary triples. The full program below obtains all
+\(2{,}154\) orbits directly from the \(60^3\) named triples, computes every row from its tree, and checks
+all \(400\) ordered compositions. The triangle enumeration gives \(1{,}500\) legal named assignments
+and \(560\) compatible branch orbits. It also confirms that \(W_1\cap F=\varnothing\).
+
+\begin{lemma}\label{lem:coverage}
+Every ordered full binary tree \(A\) has an index \(k\) with \(b_k=b(A)\) and \(W_k\subseteq S(A)\).
+\end{lemma}
+\begin{proof}
+A leaf has spectrum \(W_0\). If \(A\) has two children, choose indices \(i,j\) given by induction for
+its left and right children. Lemma~\ref{lem:spectrum} gives \(W_i\star W_j\subseteq S(A)\). By \eqref{eq:composition} this set contains a row
+\(W_k\) of class \(\min\{3,b_i+b_j\}\). The leaf numbers of the children add, so this class is \(b(A)\).
+\end{proof}
+
+\begin{table}[H]
+\centering
+\caption{The twenty rooted trees, their numbers of leaves, and the numbers of boundary records they realize.}
+\label{tab:trees}
+\begin{tabular}{@{}rcrr@{\qquad\qquad}rcrr@{}}
+\toprule
+\(i\) & Children & \(\ell(A_i)\) & \(|W_i|\) &
+\(i\) & Children & \(\ell(A_i)\) & \(|W_i|\)\\
+\midrule
+0 & leaf    & 1 & 4   & 10 & \((2,3)\) & 6 & 832\\
+1 & \((0,0)\) & 2 & 13  & 11 & \((3,0)\) & 4 & 135\\
+2 & \((0,1)\) & 3 & 44  & 12 & \((0,6)\) & 5 & 257\\
+3 & \((1,0)\) & 3 & 44  & 13 & \((1,6)\) & 6 & 1155\\
+4 & \((1,1)\) & 4 & 441 & 14 & \((2,6)\) & 7 & 1488\\
+5 & \((0,2)\) & 4 & 135 & 15 & \((8,0)\) & 5 & 257\\
+6 & \((0,3)\) & 4 & 137 & 16 & \((8,1)\) & 6 & 1155\\
+7 & \((1,3)\) & 5 & 677 & 17 & \((8,3)\) & 7 & 1488\\
+8 & \((2,0)\) & 4 & 137 & 18 & \((0,12)\) & 6 & 381\\
+9 & \((2,1)\) & 5 & 677 & 19 & \((15,0)\) & 6 & 381\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{The Unique Exception}
+We now apply the boundary calculation to the original Halin graph and determine which
+branch can fail to close.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Choose the triangle of Section~\ref{sec:closing} and let \(A\) denote the tree of the
+remaining branch. If the branch has one or at least three leaves, Lemma~\ref{lem:coverage} supplies a row
+\(W_k\subseteq S(A)\) with \(k\ne1\). Equation \eqref{eq:closes} gives a triple in \(F\cap S(A)\), so the coloring extends to
+the entire graph.
+
+A full binary tree with two leaves has just a root and its two leaf children. With the leaf-path
+edge it forms a second triangle. The three joins pair the vertices of the two triangles, giving
+the triangular prism. In the prism any induced matching has at most one edge. Two different
+joins between the triangles have adjacent endpoints on either triangle. For edges from different
+triangles, their two-element index sets meet among the three matched vertex pairs, so a join
+connects their endpoints. Two edges of the same triangle already meet. A triangle edge and a
+disjoint join have adjacent endpoints in that triangle. Thus five positive colors cover at most
+five edges and the ordinary matching covers at most three. The prism has nine edges, so it has
+no such coloring.
+\end{proof}
+
+\appendix
+\refstepcounter{section}
+\section*{Appendix A. Exact Verification of the Two Finite Assertions}
+\label{app:verification}
+\addcontentsline{toc}{section}{Appendix A. Exact Verification of the Two Finite Assertions}
+The following Python~3 program uses only the standard library. A bit with index \(j\) represents
+label \(j\). For a branch spectrum \(S\), \texttt{L[p][y]} records the possible first-leaf labels on a future right
+child when the left child comes from \(S\), its root joins the parent label \(p\), and its own first-leaf
+label is \(y\). Likewise \texttt{R[p][z]} records possible first-leaf labels of a right child from \(S\) with root
+compatible with \(p\) and last-leaf label \(z\). Intersecting these masks tests the leaf-path join. The
+two orders in \texttt{compose} assign the two child colors to the left and right roots. The twenty row
+sizes are used solely as checks.
+
+\lstinputlisting[basicstyle=\footnotesize\ttfamily,columns=fullflexible,keepspaces=true,showstringspaces=false]{verify.py}
+
+\section*{Acknowledgement}
+This research was supported in part by the Youth Student Fundamental Research Funds of
+Shandong University.
+
+\section*{Declaration on the Use of Generative AI}
+We used ChatGPT to assist with the exploration of some proof strategies and calculations
+and with auxiliary tasks, including improving the organization and clarity of the manuscript
+and addressing some possible inconsistencies or gaps.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{1}
+\bibitem{qll}
+L. Qin, J.-B. Lv, and J. Li, Every cubic Halin graph is \((1,2^6)\)-packing edge-colorable,
+\emph{Discrete Appl.\ Math.} \textbf{390} (2026), 180--185.
+\href{https://doi.org/10.1016/j.dam.2026.04.026}{doi:10.1016/j.dam.2026.04.026}.
+\end{thebibliography}
+\end{document}
+
